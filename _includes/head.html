@@ -1,0 +1,95 @@
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  {%- capture pagetitle -%}
+    {%- if page.seo-title -%}{{ page.seo-title | strip_html }}
+    {%- elsif page.title -%}{{ page.title | strip_html }}
+    {%- else -%}{{ site.title | strip_html }}{%- endif -%}
+  {%- endcapture -%}
+
+  {%- capture title -%}
+    {%- if page.layout == "home" and paginator.page == 1 -%}
+      Blog Apport BTP : l'IA, les appels d'offres et l'apport d'affaires
+    {%- elsif site.title-on-all-pages and site.title != pagetitle -%}
+      {{ pagetitle }} | {{ site.short-title | default: site.title }}
+    {%- else -%}
+      {{ pagetitle }}
+    {%- endif -%}
+    {%- if paginator.page > 1 %} — page {{ paginator.page }}{% endif -%}
+  {%- endcapture -%}
+  {%- assign title = title | strip | xml_escape -%}
+
+  {%- capture description -%}
+    {%- if page.description -%}{{ page.description }}
+    {%- elsif page.subtitle -%}{{ page.subtitle }}
+    {%- elsif page.layout == "home" -%}{{ site.description }}
+    {%- else -%}{{ page.content | strip_html | truncatewords: 30 }}{%- endif -%}
+  {%- endcapture -%}
+  {%- assign description = description | strip_html | strip_newlines | strip | xml_escape -%}
+
+  {%- capture img -%}
+    {%- if page.share-img -%}{{ page.share-img }}
+    {%- elsif page.thumbnail-img -%}{{ page.thumbnail-img }}
+    {%- else -%}{{ site.default-share-img }}{%- endif -%}
+  {%- endcapture -%}
+  {%- assign img = img | strip -%}
+
+  {%- assign canonical = page.url | absolute_url | replace: 'index.html', '' -%}
+
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  <meta name="author" content="{{ page.author | default: site.author }}">
+  <meta name="robots" content="{% if page.noindex %}noindex, follow{% else %}index, follow, max-image-preview:large, max-snippet:-1{% endif %}">
+  <link rel="canonical" href="{{ canonical }}">
+  {% if site.google-site-verification != "" %}<meta name="google-site-verification" content="{{ site.google-site-verification }}">{% endif %}
+  {% if site.bing-site-verification != "" %}<meta name="msvalidate.01" content="{{ site.bing-site-verification }}">{% endif %}
+  {% if site.mobile-theme-col %}<meta name="theme-color" content="{{ site.mobile-theme-col }}">{% endif %}
+  {% if paginator.previous_page %}<link rel="prev" href="{{ paginator.previous_page_path | absolute_url }}">{% endif %}
+  {% if paginator.next_page %}<link rel="next" href="{{ paginator.next_page_path | absolute_url }}">{% endif %}
+
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}">
+  <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
+  <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
+
+  <!-- Open Graph / réseaux sociaux -->
+  <meta property="og:locale" content="{{ site.locale }}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ pagetitle | xml_escape }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ img | absolute_url }}">
+  <meta property="og:image:alt" content="{{ pagetitle | xml_escape }}">
+  {% if page.id %}
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+  <meta property="article:modified_time" content="{{ page.last-updated | default: page.date | date_to_xmlschema }}">
+  {% for tag in page.tags %}<meta property="article:tag" content="{{ tag }}">
+  {% endfor %}
+  {% else %}
+  <meta property="og:type" content="website">
+  {% endif %}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ pagetitle | xml_escape }}">
+  <meta name="twitter:description" content="{{ description }}">
+  <meta name="twitter:image" content="{{ img | absolute_url }}">
+
+  <!-- Polices de la charte (auto-hébergées : aucun appel à un service tiers) -->
+  <link rel="preload" href="{{ '/assets/fonts/inter-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/archivo-latin-wdth-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+
+  {% if layout.common-ext-css %}
+    {% for css in layout.common-ext-css %}
+      {% include ext-css.html css=css %}
+    {% endfor %}
+  {% endif %}
+  {% if layout.common-css %}
+    {% for css in layout.common-css %}
+      <link rel="stylesheet" href="{{ css | relative_url }}">
+    {% endfor %}
+  {% endif %}
+  <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}">
+
+  {% include seo-jsonld.html canonical=canonical description=description img=img pagetitle=pagetitle %}
+</head>

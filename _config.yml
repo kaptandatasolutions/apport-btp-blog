@@ -1,0 +1,136 @@
+###########################################################
+### Blog Apport BTP — IA, marchés publics et apport d'affaires dans le BTP
+### Thème : Beautiful Jekyll (même base que le blog Kaptan Data Solutions)
+###########################################################
+
+# --- Identité du site ---
+title: "Le blog Apport BTP"
+short-title: "Apport BTP"
+description: "L'IA appliquée au BTP : appels d'offres, marchés publics, mémoire technique, apport d'affaires et suivi de chantier. Des guides pratiques pour les entreprises du bâtiment."
+author: "Apport BTP"
+language: fr
+locale: fr_FR
+
+# Adresse publique du blog.
+# - Aujourd'hui : site de projet GitHub Pages (https://kaptandatasolutions.github.io/apport-btp.github.io/).
+#   Le workflow CI recalcule baseurl lui-même ; ces valeurs servent en local et pour le plan du site.
+# - Le jour où un sous-domaine (ex. blog.apport-btp.fr) est branché via un fichier CNAME,
+#   mettre url: "https://blog.apport-btp.fr" et baseurl: "".
+url: "https://kaptandatasolutions.github.io"
+baseurl: "/apport-btp.github.io"
+
+# Site principal vers lequel le blog renvoie ses lecteurs
+main-site: "https://www.apport-btp.fr"
+# Paramètres de suivi ajoutés aux liens vers apport-btp.fr (mesure du trafic venu du blog)
+utm-source: "blog"
+
+# --- Référencement ---
+# Code de vérification Google Search Console (balise meta « google-site-verification »).
+# Le coller ici après avoir ajouté la propriété dans Search Console.
+google-site-verification: ""
+# Idem pour Bing Webmaster Tools (facultatif)
+bing-site-verification: ""
+
+# Organisation éditrice, reprise dans les données structurées (schema.org)
+publisher:
+  name: "Apport BTP"
+  url: "https://www.apport-btp.fr"
+  logo: "/assets/img/apport-btp-symbole-clair-512px.png"
+
+# --- Navigation ---
+navbar-links:
+  "Marchés publics": "marches-publics/"
+  "Apport d'affaires": "apport-affaires/"
+  "IA et BTP": "ia-btp/"
+  "À propos": "a-propos/"
+
+# Rubriques : chaque article porte « rubrique: <clé> » ; chaque rubrique a sa page (pages piliers)
+rubriques:
+  marches-publics:
+    titre: "Marchés publics"
+    url: "/marches-publics/"
+  apport-affaires:
+    titre: "Apport d'affaires"
+    url: "/apport-affaires/"
+  ia-btp:
+    titre: "IA et BTP"
+    url: "/ia-btp/"
+
+# Bouton d'appel à l'action dans la barre de navigation
+navbar-cta:
+  label: "Essayer Apport BTP"
+  url: "https://www.apport-btp.fr/inscription"
+
+title-img: /assets/img/apport-btp-logo-horizontal-clair.svg
+
+# Image partagée par défaut (réseaux sociaux)
+default-share-img: /assets/img/og-apport-btp.png
+
+# --- Réseaux et partage ---
+share-links-active:
+  linkedin: true
+  facebook: true
+  twitter: true
+
+rss-description: "Guides pratiques sur l'IA dans le BTP : appels d'offres, marchés publics, mémoire technique, apport d'affaires."
+
+# --- Apparence (charte Apport BTP) ---
+page-col: "#FFFFFF"
+text-col: "#1d2024"
+link-col: "#8f5500"
+hover-col: "#d9870f"
+navbar-col: "#FFFFFF"
+navbar-text-col: "#1d2024"
+navbar-border-col: "#ece9e3"
+footer-col: "#1d2024"
+footer-text-col: "#f3f0ea"
+footer-link-col: "#f8b040"
+footer-hover-col: "#ffc766"
+mobile-theme-col: "#f8b040"
+
+title-on-all-pages: true
+excerpt_length: 40
+feed_show_excerpt: true
+feed_show_tags: true
+post_search: true
+
+# --- Jekyll ---
+timezone: "Europe/Paris"
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  auto_ids: true
+permalink: /:title/
+paginate: 12
+paginate_path: "/page:num/"
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      social-share: true
+      readtime: true
+      author: "Apport BTP"
+  - scope:
+      path: ""
+    values:
+      layout: "page"
+
+exclude:
+  - CHANGELOG.md
+  - CLAUDE.md
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
+  - README.md
+  - Makefile
+  - outils/
+  - vendor/
+  - .jekyll-cache/
+
+plugins:
+  - jekyll-paginate
+  - jekyll-sitemap

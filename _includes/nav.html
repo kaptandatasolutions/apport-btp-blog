@@ -1,0 +1,35 @@
+<nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom {% if page.nav-short %}top-nav-short-permanent{% else %}top-nav-regular{% endif %}" aria-label="Navigation principale">
+  <a class="navbar-brand navbar-brand-logo" href="{{ '/' | relative_url }}" title="{{ site.title }} — accueil">
+    <img alt="Apport BTP" src="{{ site.title-img | relative_url }}" width="180" height="36">
+    <span class="marque-blog">Blog</span>
+  </a>
+
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Ouvrir le menu">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+      {%- for link in site.navbar-links -%}
+        <li class="nav-item">
+          <a class="nav-link" href="{{ link[1] | prepend: '/' | relative_url }}">{{ link[0] }}</a>
+        </li>
+      {%- endfor -%}
+      {% if site.post_search %}
+        <li class="nav-item">
+          <a class="nav-link" id="nav-search-link" href="#" title="Rechercher">
+            <span id="nav-search-icon" class="fa fa-search" aria-hidden="true"></span>
+            <span id="nav-search-text">Rechercher</span>
+          </a>
+        </li>
+      {%- endif -%}
+      {% if site.navbar-cta %}
+        <li class="nav-item nav-cta">
+          <a class="bouton-principal" href="{% include lien.html p='/inscription' m='menu' c='navigation' %}">{{ site.navbar-cta.label }}</a>
+        </li>
+      {% endif %}
+    </ul>
+  </div>
+</nav>
+
+{% include search.html %}

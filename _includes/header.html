@@ -1,0 +1,25 @@
+<header class="header-section">
+  <div class="intro-header">
+    <div class="container-md">
+      <div class="row">
+        <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
+          <div class="{{ include.type }}-heading">
+            {% if page.kicker %}<p class="kicker">{{ page.kicker }}</p>
+            {% elsif include.type == "post" and page.rubrique %}<p class="kicker">{{ site.rubriques[page.rubrique].titre }}</p>{% endif %}
+            <h1>{{ page.title | strip_html }}</h1>
+            {% if page.subtitle %}
+              <p class="{{ include.type }}-subheading">{{ page.subtitle | strip_html }}</p>
+            {% endif %}
+            {% if include.type == "post" %}
+              <p class="post-meta">
+                Publié le <time datetime="{{ page.date | date_to_xmlschema }}">{% include date-fr.html d=page.date %}</time>
+                {% if page.last-updated %}<span class="middot">·</span> Mis à jour le <time datetime="{{ page.last-updated | date_to_xmlschema }}">{% include date-fr.html d=page.last-updated %}</time>{% endif %}
+                {% if page.readtime %}{% include readtime.html %}{% endif %}
+              </p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

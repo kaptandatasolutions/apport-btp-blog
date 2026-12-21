@@ -1,0 +1,14 @@
+---
+layout: null
+sitemap: false
+---
+[
+{%- for post in site.posts -%}
+  {
+    "title": {{ post.title | strip_html | jsonify }},
+    "category": {{ post.tags | join: ', ' | jsonify }},
+    "url": {{ post.url | relative_url | jsonify }},
+    "date": {{ post.date | date: "%d/%m/%Y" | jsonify }}
+  }{%- unless forloop.last -%},{%- endunless -%}
+{%- endfor -%}
+]

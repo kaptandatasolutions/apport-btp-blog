@@ -1,0 +1,22 @@
+{%- comment -%}
+  Encadré d'appel à l'action en fin d'article. Le texte dépend de la rubrique.
+  Ne dire du produit que ce qui figure dans les faits vérifiés (voir CLAUDE.md).
+{%- endcomment -%}
+<aside class="cta-apport" aria-label="Apport BTP">
+  <img class="cta-symbole" src="{{ '/assets/img/apport-btp-symbole-clair.svg' | relative_url }}" alt="" width="56" height="56">
+  <div>
+  {% if page.rubrique == "apport-affaires" %}
+    <p class="kicker">Apporteurs et entreprises du BTP</p>
+    <p class="cta-titre">Chaque client présenté, daté et reconnu.</p>
+    <p>Apport BTP remplace le tableur partagé : le prospect transmis ne se modifie plus, l'entreprise reconnaît l'apport avant de voir les coordonnées, la commission se calcule au taux du contrat. Gratuit pendant la bêta.</p>
+    <a class="bouton-principal" href="{% include lien.html p='/apporteur' m='cta' %}">Découvrir l'espace apporteur</a>
+    <a class="bouton-secondaire" href="{% include lien.html p='/entreprise' m='cta' %}">Je suis une entreprise</a>
+  {% else %}
+    <p class="kicker">Appels d'offres par IA</p>
+    <p class="cta-titre">Votre candidature préparée à partir du DCE.</p>
+    <p>Apport BTP repère au BOAMP les consultations qui correspondent à votre métier, notées sur 100, puis prépare le dossier : DC1, DC2, DC4, mémoire technique et cadre de prix chiffré. Vous relisez, vous décidez, vous signez.</p>
+    <a class="bouton-principal" href="{% include lien.html p='/appels-offres' m='cta' %}">Voir comment ça marche</a>
+    <a class="bouton-secondaire" href="{% include lien.html p='/tarifs/appels-offres' m='cta' %}">Voir les tarifs</a>
+  {% endif %}
+  </div>
+</aside>

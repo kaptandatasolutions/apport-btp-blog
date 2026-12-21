@@ -1,0 +1,1 @@
+{%- assign _d = include.d -%}{%- assign _mois = "janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre" | split: "," -%}{%- assign _m = _d | date: "%-m" | minus: 1 -%}{%- assign _j = _d | date: "%-d" -%}{{ _j }}{% if _j == "1" %}er{% endif %} {{ _mois[_m] }} {{ _d | date: "%Y" }}

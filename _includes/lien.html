@@ -1,0 +1,1 @@
+{%- assign _p = include.p | default: "/" -%}{%- assign _c = include.c | default: page.slug | default: "blog" -%}{%- assign _m = include.m | default: "article" -%}{%- if _p contains "?" -%}{%- assign _sep = "&" -%}{%- else -%}{%- assign _sep = "?" -%}{%- endif -%}{{ site.main-site }}{{ _p }}{{ _sep }}utm_source={{ site.utm-source }}&utm_medium={{ _m }}&utm_campaign={{ _c }}

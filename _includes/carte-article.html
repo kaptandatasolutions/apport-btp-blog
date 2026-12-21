@@ -1,0 +1,12 @@
+{%- assign p = include.p -%}
+<li class="carte-article">
+  <a class="carte-lien" href="{{ p.url | relative_url }}">
+    {% if p.thumbnail-img %}<img src="{{ p.thumbnail-img | relative_url }}" alt="" loading="lazy" width="1200" height="630">{% endif %}
+    <div class="carte-corps">
+      {% if p.rubrique %}<p class="kicker">{{ site.rubriques[p.rubrique].titre }}</p>{% endif %}
+      <h2 class="carte-titre">{{ p.title }}</h2>
+      <p class="carte-extrait">{{ p.description | default: p.subtitle | strip_html | truncatewords: 32 }}</p>
+      <p class="post-meta"><time datetime="{{ p.date | date_to_xmlschema }}">{% include date-fr.html d=p.date %}</time></p>
+    </div>
+  </a>
+</li>

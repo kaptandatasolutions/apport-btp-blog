@@ -1,0 +1,18 @@
+---
+layout: base
+---
+{% include header.html type="page" %}
+{%- assign liste = site.posts | where: "rubrique", page.rubrique -%}
+<main id="contenu" class="container-md">
+  <div class="row">
+    <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
+      <div class="intro-rubrique">{{ content }}</div>
+    </div>
+    <div class="col-xl-10 offset-xl-1">
+      <h2 class="titre-liste">Les articles de la rubrique ({{ liste.size }})</h2>
+      <ul class="grille-articles" role="list">
+        {% for post in liste %}{% include carte-article.html p=post %}{% endfor %}
+      </ul>
+    </div>
+  </div>
+</main>

@@ -1,0 +1,35 @@
+<footer>
+  <div class="container-md beautiful-jekyll-footer">
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
+        <div class="pied-colonnes">
+          <div>
+            <p class="pied-titre">Le blog Apport BTP</p>
+            <p>Des guides pratiques sur l'IA dans le BTP : appels d'offres, marchés publics, mémoire technique et apport d'affaires.</p>
+          </div>
+          <div>
+            <p class="pied-titre">Rubriques</p>
+            <ul>
+              {% for r in site.rubriques %}<li><a href="{{ r[1].url | relative_url }}">{{ r[1].titre }}</a></li>{% endfor %}
+              <li><a href="{{ '/tags/' | relative_url }}">Tous les mots-clés</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="pied-titre">Apport BTP</p>
+            <ul>
+              <li><a href="{% include lien.html p='/' m='pied' c='pied-de-page' %}">Le site apport-btp.fr</a></li>
+              <li><a href="{% include lien.html p='/appels-offres' m='pied' c='pied-de-page' %}">Appels d'offres par IA</a></li>
+              <li><a href="{% include lien.html p='/apporteur' m='pied' c='pied-de-page' %}">Espace apporteur d'affaires</a></li>
+              <li><a href="{% include lien.html p='/contact' m='pied' c='pied-de-page' %}">Nous écrire</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="copyright">
+          © {{ site.time | date: '%Y' }} Apport BTP
+          <span class="middot">·</span> <a href="{{ '/feed.xml' | relative_url }}">Flux RSS</a>
+          <span class="middot">·</span> <a href="{% include lien.html p='/informations-legales' m='pied' c='pied-de-page' %}">Informations légales</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,12 @@
+---
+layout: page
+title: "Page introuvable"
+subtitle: "Cette page n'existe pas, ou plus."
+permalink: /404.html
+noindex: true
+sitemap: false
+---
+<p>Le lien que vous avez suivi est peut-être ancien. Repartez de l'<a href="{{ '/' | relative_url }}">accueil du blog</a> ou d'une rubrique :</p>
+<ul>
+{% for r in site.rubriques %}<li><a href="{{ r[1].url | relative_url }}">{{ r[1].titre }}</a></li>{% endfor %}
+</ul>

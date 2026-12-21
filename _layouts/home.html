@@ -1,0 +1,47 @@
+---
+layout: base
+---
+<header class="header-section accueil-entete">
+  <div class="intro-header">
+    <div class="container-md">
+      <div class="row">
+        <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
+          <div class="page-heading">
+            <p class="kicker">Le blog Apport BTP</p>
+            <h1>{{ page.title }}</h1>
+            {% if page.subtitle %}<p class="page-subheading">{{ page.subtitle }}</p>{% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="contenu" class="container-md">
+  <div class="row">
+    <div class="col-xl-10 offset-xl-1">
+      {% if paginator.page == 1 %}{{ content }}{% endif %}
+
+      <ul class="grille-articles" role="list">
+        {% for post in paginator.posts %}
+          {% include carte-article.html p=post %}
+        {% endfor %}
+      </ul>
+
+      {% if paginator.total_pages > 1 %}
+      <ul class="pagination main-pager">
+        {% if paginator.previous_page %}
+        <li class="page-item previous">
+          <a class="page-link" href="{{ paginator.previous_page_path | relative_url }}"><i class="fas fa-arrow-left" aria-hidden="true"></i> Articles plus récents</a>
+        </li>
+        {% endif %}
+        {% if paginator.next_page %}
+        <li class="page-item next">
+          <a class="page-link" href="{{ paginator.next_page_path | relative_url }}">Articles plus anciens <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </li>
+        {% endif %}
+      </ul>
+      {% endif %}
+    </div>
+  </div>
+</main>

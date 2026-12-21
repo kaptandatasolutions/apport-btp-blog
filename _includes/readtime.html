@@ -1,0 +1,3 @@
+{%- assign _mots = page.content | strip_html | number_of_words -%}
+{%- assign _min = _mots | divided_by: 220 | at_least: 1 -%}
+<span class="middot">·</span> Lecture : {{ _min }} min

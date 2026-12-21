@@ -1,0 +1,18 @@
+<section id="social-share-section" aria-label="Partager l'article">
+  <span class="partage-libelle">Partager :</span>
+  {% if site.share-links-active.linkedin %}
+  <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | url_encode }}" class="btn btn-social-icon btn-linkedin" title="Partager sur LinkedIn" target="_blank" rel="noopener">
+    <span class="fab fa-fw fa-linkedin" aria-hidden="true"></span><span class="sr-only">LinkedIn</span>
+  </a>
+  {% endif %}
+  {% if site.share-links-active.facebook %}
+  <a href="https://www.facebook.com/sharer/sharer.php?u={{ page.url | absolute_url | url_encode }}" class="btn btn-social-icon btn-facebook" title="Partager sur Facebook" target="_blank" rel="noopener">
+    <span class="fab fa-fw fa-facebook" aria-hidden="true"></span><span class="sr-only">Facebook</span>
+  </a>
+  {% endif %}
+  {% if site.share-links-active.twitter %}
+  <a href="https://twitter.com/intent/tweet?text={{ page.title | strip_html | url_encode }}&url={{ page.url | absolute_url | url_encode }}" class="btn btn-social-icon btn-twitter" title="Partager sur X" target="_blank" rel="noopener">
+    <span class="fab fa-fw fa-x-twitter" aria-hidden="true"></span><span class="sr-only">X</span>
+  </a>
+  {% endif %}
+</section>

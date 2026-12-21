@@ -1,0 +1,9 @@
+<section class="faq" aria-labelledby="faq-titre">
+  <h2 id="faq-titre">Questions fréquentes</h2>
+  {% for q in page.faq %}
+  <details>
+    <summary>{{ q.q }}</summary>
+    <div class="faq-reponse">{{ q.r | markdownify }}</div>
+  </details>
+  {% endfor %}
+</section>

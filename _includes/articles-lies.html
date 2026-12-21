@@ -1,0 +1,20 @@
+{%- comment -%} Maillage interne : jusqu'à 3 articles de la même rubrique, complétés par les plus récents. {%- endcomment -%}
+{%- assign meme = site.posts | where: "rubrique", page.rubrique -%}
+{%- assign shown = 0 -%}
+<section class="articles-lies" aria-labelledby="lies-titre">
+  <h2 id="lies-titre">À lire aussi</h2>
+  <ul>
+  {%- for p in meme -%}
+    {%- if p.url != page.url and shown < 3 -%}
+      <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>
+      {%- assign shown = shown | plus: 1 -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- for p in site.posts -%}
+    {%- if p.url != page.url and p.rubrique != page.rubrique and shown < 3 -%}
+      <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>
+      {%- assign shown = shown | plus: 1 -%}
+    {%- endif -%}
+  {%- endfor -%}
+  </ul>
+</section>
