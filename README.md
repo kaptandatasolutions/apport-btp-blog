@@ -50,7 +50,7 @@ Règle éditoriale : ne rien affirmer du produit Apport BTP qui ne figure pas su
 ## Lancer le site en local
 
 ```bash
-make serve     # Ruby 3.x requis — http://localhost:4000/apport-btp.github.io/
+make serve     # Ruby 3.x requis — http://localhost:4000/apport-btp-blog/
 make docker    # sans Ruby, avec Docker
 ```
 
@@ -59,7 +59,7 @@ make docker    # sans Ruby, avec Docker
 Chaque poussée sur `main` déclenche `.github/workflows/ci.yml`, qui construit le site
 et le publie sur GitHub Pages (réglage du dépôt : *Settings → Pages → Source : GitHub Actions*).
 
-Adresse actuelle : <https://kaptandatasolutions.github.io/apport-btp.github.io/>
+Adresse actuelle : <https://kaptandatasolutions.github.io/apport-btp-blog/>
 
 Pour un meilleur référencement, brancher un sous-domaine du site principal
 (ex. `blog.apport-btp.fr`) :

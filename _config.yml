@@ -12,12 +12,12 @@ language: fr
 locale: fr_FR
 
 # Adresse publique du blog.
-# - Aujourd'hui : site de projet GitHub Pages (https://kaptandatasolutions.github.io/apport-btp.github.io/).
+# - Aujourd'hui : site de projet GitHub Pages (https://kaptandatasolutions.github.io/apport-btp-blog/).
 #   Le workflow CI recalcule baseurl lui-même ; ces valeurs servent en local et pour le plan du site.
 # - Le jour où un sous-domaine (ex. blog.apport-btp.fr) est branché via un fichier CNAME,
 #   mettre url: "https://blog.apport-btp.fr" et baseurl: "".
 url: "https://kaptandatasolutions.github.io"
-baseurl: "/apport-btp.github.io"
+baseurl: "/apport-btp-blog"
 
 # Site principal vers lequel le blog renvoie ses lecteurs
 main-site: "https://www.apport-btp.fr"

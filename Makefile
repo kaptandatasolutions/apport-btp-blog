@@ -1,5 +1,5 @@
 # Blog Apport BTP — commandes locales
-#   make serve   installe les gems puis lance Jekyll (http://localhost:4000/apport-btp.github.io/)
+#   make serve   installe les gems puis lance Jekyll (http://localhost:4000/apport-btp-blog/)
 #   make build   construit le site dans _site/
 #   make docker  même chose que serve, sans Ruby installé (Docker requis)
 #   make clean   supprime _site et le cache
